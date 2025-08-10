@@ -1,0 +1,64 @@
+/* Api warna-warni dengan glow */
+.flame {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 24px;
+  background: radial-gradient(circle, #ffcc33, #ff6600);
+  border-radius: 50%;
+  animation: flicker 0.2s infinite alternate, colorchange 1s infinite;
+  box-shadow: 0 0 10px rgba(255, 150, 0, 0.8);
+}
+
+@keyframes flicker {
+  0% {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scaleY(1.2);
+    opacity: 0.8;
+  }
+}
+
+@keyframes colorchange {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(90deg);
+  }
+  100% {
+    filter: hue-rotate(180deg);
+  }
+}
+
+/* Glow untuk angka */
+.glow-text {
+  text-shadow: 0 0 8px rgba(255, 105, 180, 0.8),
+    0 0 15px rgba(255, 105, 180, 0.6);
+}
+
+/* Animasi masuk kue */
+.cake {
+  animation: bounceUp 1s ease-out;
+}
+
+@keyframes bounceUp {
+  0% {
+    transform: translateY(150px) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-20px) scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
