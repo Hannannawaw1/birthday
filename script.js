@@ -15,21 +15,36 @@ window.addEventListener("load", () => {
   typeWriter("Made with ❤️ Hannan");
 });
 
-// Musik fade-in
-function fadeInMusic() {
-  let vol = 0;
-  music.play().catch(() => {});
-  const fade = setInterval(() => {
-    if (vol < 1) {
-      vol += 0.05;
-      music.volume = vol;
-    } else {
-      clearInterval(fade);
-    }
-  }, 100);
-  isPlaying = true;
-  musicBtn.textContent = "⏸";
+// Mulai musik saat interaksi pertama
+function startMusicWithFade() {
+  music.volume = 0;
+  music
+    .play()
+    .then(() => {
+      isPlaying = true;
+      musicBtn.textContent = "⏸";
+      let vol = 0;
+      const fade = setInterval(() => {
+        if (vol < 1) {
+          vol += 0.05;
+          music.volume = vol;
+        } else {
+          clearInterval(fade);
+        }
+      }, 100);
+    })
+    .catch((err) => {
+      console.log("Musik tidak bisa diputar:", err);
+    });
+
+  // Hapus event listener agar tidak berulang
+  document.removeEventListener("click", startMusicWithFade);
+  document.removeEventListener("keydown", startMusicWithFade);
 }
+
+// Jalankan musik saat klik atau ketik pertama
+document.addEventListener("click", startMusicWithFade);
+document.addEventListener("keydown", startMusicWithFade);
 
 // Modal buka
 function openCake() {
@@ -69,18 +84,23 @@ function toggleMusic() {
 }
 
 // Efek ketik footer
-function typeWriter(text) {
+function typeWriterFooter(text) {
   let i = 0;
-  const speed = 100;
+  footerText.textContent = "";
   function typing() {
     if (i < text.length) {
       footerText.textContent += text.charAt(i);
       i++;
-      setTimeout(typing, speed);
+      setTimeout(typing, 100);
     }
   }
   typing();
 }
+
+// Panggil saat halaman selesai load
+window.addEventListener("load", () => {
+  typeWriterFooter("Made with ❤️ Hannan");
+});
 
 // Random color generator untuk confetti
 function randomColor() {
